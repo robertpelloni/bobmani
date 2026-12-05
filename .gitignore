@@ -17,3 +17,6 @@ crash_report.log
 .hypercode_startup_marker
 .pi/
 .suno_new_session/
+
+# Runtime state
+.hypernexus/
