@@ -23,3 +23,11 @@ Current version: v0.2.31 (2026-11-19). This file was a broken symlink that GitHu
 - [ ] Core-Mani WASM Engine
 - [ ] Universal Rhythm Controller
 - [ ] Bobcoin Proof-of-Play / matchmaking / fitness telemetry
+
+## Hygiene findings (cycle 2026-12-21 — verified live this pass)
+
+- [x] `cargo test`: 42/42 green (21 lib + 21 bin). Live routes verified against a local run: `/health`, `/fleet`, `/`, `POST /shutdown` (server exited cleanly), plus WS roundtrips for `ping`, `status`, invalid payload (clean `error`, no panic), and `analyze_density`.
+- [x] Repaired corrupt nested object stores under `arrowvortex/` (`ddc_onset` and `ffr-difficulty-model` had `.idx` without `.pack`, so `HEAD` was unresolvable and every recursive git op failed with `bad object HEAD`). Fixed addition-only by copying packs from the root checkouts; no checkout, ref, or pin touched. Working-tree backups in `%TEMP%/bobmani-nested-backup-*`.
+- [ ] Remote pin gaps (blocked, needs Robert): `ddc_onset` recorded pin `f35cf13` is NOT on GitHub (remote `main` = `d82e10a`); nested checkouts sit at unpublished `5d7572a` / `b13fe4f`; root `ddc` and `pianogame` pins drift from their checkouts; `arrowvortex` carries staged nested-pin changes; nested `lib/ddc` was never initialized. Until pins are published, `scripts/sync_submodules.py` (recursive update) cannot pass — do not run it blindly.
+- [ ] Muse.ai/Edge dual-QA sweep not run: Edge CDP `:9222` is reachable but exposes no Muse.ai tab, and no server was running at cycle start. The local HTTP + WS roundtrips above are green instead.
+- [ ] The 10 `M` flags on regular files are display-only: every flagged file hashes identical across index, worktree, and `HEAD` (verified per file). Real tree deltas are submodule pin/content drift only.
