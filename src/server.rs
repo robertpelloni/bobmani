@@ -167,13 +167,21 @@ pub fn process_message(text: &str) -> String {
             let res = WsResponse::Status {
                 version: env!("CARGO_PKG_VERSION").to_string(),
                 healthy: true,
+                // Why all 13: must match root .gitmodules + /fleet, otherwise
+                // the dashboard fleet card and status disagree (was 7).
                 submodules: vec![
+                    "Simply-Love-SM5".to_string(),
                     "arrowvortex".to_string(),
                     "beatoraja".to_string(),
                     "bobmania".to_string(),
                     "ddc".to_string(),
                     "ddc_onset".to_string(),
                     "ffr-difficulty-model".to_string(),
+                    "hymnmania".to_string(),
+                    "itgmania".to_string(),
+                    "ksm-v2".to_string(),
+                    "leraine-studio".to_string(),
+                    "linthesia".to_string(),
                     "pianogame".to_string(),
                 ],
             };

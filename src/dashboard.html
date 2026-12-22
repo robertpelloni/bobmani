@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>bobmani — Unified Dashboard</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#0b1020;color:#e8ecf8}
@@ -105,8 +106,8 @@ pre{background:#070b18;border:1px solid #26305a;border-radius:8px;padding:10px;o
 
   <div class="tier">Tier 3 — Fleet, tray &amp; operations</div>
   <div class="grid">
-    <section class="card"><h2>Submodule fleet <span class="tip" title="13 git submodules. Audit locally with: python scripts/sync_submodules.py">ⓘ</span></h2>
-      <p class="desc">Consolidated engines. Run <code>python scripts/sync_submodules.py</code> for a clean/dirty audit.</p>
+    <section class="card"><h2>Submodule fleet <span class="tip" title="13 git submodules per root .gitmodules. Live state comes from /fleet below; audit locally with git ls-files -s and git status --porcelain.">ⓘ</span></h2>
+      <p class="desc">Consolidated engines. Live state below comes from <code>/fleet</code>; audit locally with <code>git ls-files -s</code> and <code>git status --porcelain</code>.</p>
       <div class="kv" id="fleet"><span>Loading from status…</span></div></section>
 
     <section class="card"><h2>System tray &amp; supervisor <span class="tip" title="The tray lives in the Go harness (pianogame/go), not in this Rust server. It supervises rust/go/csharp/java/typescript engines.">ⓘ</span></h2>
